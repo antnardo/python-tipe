@@ -1,0 +1,53 @@
+# À chaque push et pull request : les preuves et les exemples de chaque dossier, sous
+# les deux Python aux bornes ; les exemples des fiches ; ruff.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+env:
+  MPLBACKEND: Agg
+
+jobs:
+  codes:
+    name: Preuves et exemples, Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -r requirements.txt
+      - name: Lancer tous les scripts
+        run: |
+          for script in */*.py; do
+            case "$script" in */verifier.py|*/fabriquer_donnees.py) continue ;; esac
+            echo "::group::$script"
+            (cd "$(dirname "$script")" && python "$(basename "$script")") || exit 1
+            echo "::endgroup::"
+          done
+
+  fiches:
+    name: Exemples des fiches
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: pip install -r requirements.txt opencv-python-headless pyserial sympy CoolProp
+      - run: python methodes/verifier.py
+
+  qualite:
+    name: ruff
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uvx ruff check .
+      - run: uvx ruff format --check .

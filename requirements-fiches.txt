@@ -1,0 +1,7 @@
+-r requirements.txt
+opencv-python
+pyserial
+sympy
+CoolProp
+numba
+cartopy
