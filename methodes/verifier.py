@@ -6,6 +6,9 @@
 
 Les blocs d'une fiche s'exécutent dans l'ordre, dans un même espace de noms. Un bloc
 ```text qui suit un bloc ```python en est la sortie ; une image en est la figure.
+
+La comparaison est exacte, sauf pour ce qui dépend un peu de la machine : un ordre de
+grandeur (« 4e-09 », à un facteur 4 près) et un compteur entre parenthèses (à 10 %).
 """
 
 import contextlib
@@ -28,6 +31,20 @@ MORCEAU = re.compile(
     re.DOTALL,
 )
 
+APPROCHE = re.compile(r"\b\de[+-]\d+\b|(?<=\()\s*\d+(?=\))")
+
+
+def identiques(attendue, obtenue):
+    """Compare deux sorties, avec les tolérances de l'en-tête."""
+    if APPROCHE.sub("#", attendue).split() != APPROCHE.sub("#", obtenue).split():
+        return False
+    paires = zip(APPROCHE.findall(attendue), APPROCHE.findall(obtenue), strict=True)
+    for a, b in paires:
+        facteur = 4 if "e" in a else 1.1
+        if not float(a) / facteur <= float(b) <= float(a) * facteur:
+            return False
+    return True
+
 
 def executer(fiche, ecrire):
     """Exécute une fiche ; renvoie le nombre de blocs et celui des différences."""
@@ -41,7 +58,7 @@ def executer(fiche, ecrire):
                 exec(compile(morceau["code"], fiche.name, "exec"), noms)
             sortie, blocs = capture.getvalue(), blocs + 1
         elif morceau["sortie"] is not None:
-            if morceau["sortie"].rstrip() != sortie.rstrip():
+            if not identiques(morceau["sortie"], sortie):
                 differences += 1
                 remplacements.append((morceau.span("sortie"), sortie.rstrip() + "\n"))
                 if not ecrire:

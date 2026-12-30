@@ -168,13 +168,13 @@ vol = solve_ivp(
     chute, [0, 100], [0, 20], events=[sol_atteint, sommet], dense_output=True
 )
 arrivee, haut = vol.t_events
-print(arrivee, 2 * 20 / g)
-print(haut, vol.y_events[1][0][0], 20**2 / (2 * g))
+print(arrivee.round(6), round(2 * 20 / g, 6))
+print(haut.round(6), vol.y_events[1][0][0].round(6), round(20**2 / (2 * g), 6))
 ```
 
 ```text
-[4.07747197] 4.077471967380224
-[2.03873598] 20.387359836901112 20.38735983690112
+[4.077472] 4.077472
+[2.038736] 20.38736 20.38736
 ```
 
 `t_events` et `y_events` donnent, pour chaque événement, les instants et les
@@ -332,10 +332,11 @@ Radau     3e-04 (  817)    7e-08 ( 4187)    1e-11 (23688)
 BDF       3e-02 (  786)    8e-05 ( 1918)    8e-09 ( 5528)
 ```
 
-Entre parenthèses, le nombre d'appels à l'équation, qui mesure le travail.
-`DOP853` est la plus efficace quand on veut de la précision. Aucune de ces
-méthodes ne conserve l'énergie exactement : pour des milliers de tours, on
-préfère la méthode de Verlet, expliquée dans le billet sur les planètes.
+Entre parenthèses, le nombre d'appels à l'équation, qui mesure le travail. Ces
+valeurs changent un peu d'un ordinateur à l'autre. `DOP853` est la plus efficace
+quand on veut de la précision. Aucune de ces méthodes ne conserve l'énergie
+exactement : pour des milliers de tours, on préfère la méthode de Verlet,
+expliquée dans le billet sur les planètes.
 
 ## Équation raide
 
