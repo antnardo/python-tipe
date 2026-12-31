@@ -334,7 +334,7 @@ print(relu.shape)
 
 `np.save` et `np.load` gardent un tableau dans un format binaire, exact et
 rapide à relire. Les fichiers de tableur sont traités dans la fiche
-`fichiers.md`.
+[`fichiers.md`](fichiers.md).
 
 ## Bibliographie
 

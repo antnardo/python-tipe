@@ -9,15 +9,15 @@ sur les outils. Chaque dossier se télécharge d'un bloc.
 
 | Besoin | Dossier | Exemples |
 | --- | --- | --- |
-| Mouvement d'un objet, oscillateur, toute équation différentielle | [trajectoire](trajectoire) | ballon avec effet Magnus, pendule, référentiel tournant |
-| Ajustement d'un modèle à des mesures, incertitudes | [mesures](mesures) | décharge d'un condensateur, vitesse limite |
-| Chaleur ou matière qui diffuse, à une ou deux dimensions | [diffusion](diffusion) | barre chauffée, température du sol |
-| Potentiel et champ entre des conducteurs, température permanente | [laplace](laplace) | condensateur plan, effet de pointe |
-| Planètes, satellites, sondes | [systeme_solaire](systeme_solaire) | les huit planètes, une sonde vers Mars |
-| Lentilles, miroirs, milieux d'indice variable, image vue par l'œil | [rayons](rayons) | aberration sphérique, mirage, boule de verre |
-| Corde vibrante, paquet d'ondes, dispersion | [ondes](ondes) | corde pincée, paquet de vagues |
-| Champ de charges ou de courants donnés, lignes de champ | [champs](champs) | doublet de charges, bobines de Helmholtz |
-| Gaz, agitation thermique, hasard | [gaz](gaz) | distribution de Maxwell, marche aléatoire |
+| Mouvement d'un objet, oscillateur, toute équation différentielle | [trajectoire](trajectoire) | [ballon avec effet Magnus](trajectoire/ballon.md), [pendule](trajectoire/pendule.md), [référentiel tournant](trajectoire/manege.md) |
+| Ajustement d'un modèle à des mesures, incertitudes | [mesures](mesures) | [décharge d'un condensateur](mesures/decharge.md), [vitesse limite](mesures/vitesse_limite.md) |
+| Chaleur ou matière qui diffuse, à une ou deux dimensions | [diffusion](diffusion) | [barre chauffée](diffusion/barre.md), [température du sol](diffusion/onde_thermique.md) |
+| Potentiel et champ entre des conducteurs, température permanente | [laplace](laplace) | [condensateur plan](laplace/condensateur.md), [effet de pointe](laplace/paratonnerre.md) |
+| Planètes, satellites, sondes | [systeme_solaire](systeme_solaire) | [les huit planètes](systeme_solaire/planetes.md), [une sonde vers Mars](systeme_solaire/sonde_mars.md) |
+| Lentilles, miroirs, milieux d'indice variable, image vue par l'œil | [rayons](rayons) | [aberration sphérique](rayons/lentille.md), [mirage](rayons/mirage.md), [boule de verre](rayons/boule.md) |
+| Corde vibrante, paquet d'ondes, dispersion | [ondes](ondes) | [corde pincée](ondes/corde_pincee.md), [paquet de vagues](ondes/vagues.md) |
+| Champ de charges ou de courants donnés, lignes de champ | [champs](champs) | [doublet de charges](champs/doublet.md), [bobines de Helmholtz](champs/helmholtz.md) |
+| Gaz, agitation thermique, hasard | [gaz](gaz) | [distribution de Maxwell](gaz/maxwell.md), [marche aléatoire](gaz/marche.md) |
 
 ## Fiches de méthode
 
