@@ -14,7 +14,7 @@ sur les outils. Chaque dossier se télécharge d'un bloc.
 | Chaleur ou matière qui diffuse, à une ou deux dimensions | [diffusion](diffusion) | barre chauffée, température du sol |
 | Potentiel et champ entre des conducteurs, température permanente | [laplace](laplace) | condensateur plan, effet de pointe |
 | Planètes, satellites, sondes | [systeme_solaire](systeme_solaire) | les huit planètes, une sonde vers Mars |
-| Lentilles, miroirs, milieux d'indice variable | [rayons](rayons) | aberration sphérique, mirage |
+| Lentilles, miroirs, milieux d'indice variable, image vue par l'œil | [rayons](rayons) | aberration sphérique, mirage, boule de verre |
 | Corde vibrante, paquet d'ondes, dispersion | [ondes](ondes) | corde pincée, paquet de vagues |
 | Champ de charges ou de courants donnés, lignes de champ | [champs](champs) | doublet de charges, bobines de Helmholtz |
 | Gaz, agitation thermique, hasard | [gaz](gaz) | distribution de Maxwell, marche aléatoire |
@@ -45,8 +45,8 @@ Le programme `verifier.py` exécute tous les exemples et compare leurs résultat
 
 ## Contenu d'un dossier
 
-Les autres dossiers sont faits de la même façon. Dans `trajectoire`, par exemple
-:
+Les autres dossiers sont faits de la même façon. Dans `trajectoire`, par
+exemple :
 
 - `trajectoire.py` : les fonctions, sans tracé.
 - `trajectoire_preuves.py` : les vérifications, sur des cas à solution connue.
@@ -54,9 +54,9 @@ Les autres dossiers sont faits de la même façon. Dans `trajectoire`, par exemp
 - `ballon.md`, `pendule.md` : l'explication de chaque exemple.
 - `figures/` : les figures que tracent les exemples.
 
-Le dossier `diffusion` a un second fichier de fonctions, `diffusion2d.py`. Le
-dossier `mesures` contient aussi deux fichiers de données, simulées par
-`fabriquer_donnees.py`.
+Deux dossiers ont un second fichier de fonctions : `diffusion2d.py` dans
+`diffusion`, `rayons3d.py` dans `rayons`. Le dossier `mesures` contient aussi deux
+fichiers de données, simulées par `fabriquer_donnees.py`.
 
 ## Installation
 

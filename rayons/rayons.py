@@ -4,7 +4,7 @@ Tout se passe dans un plan. Un rayon est un point p et une direction unitaire u.
 lois de Snell-Descartes sont écrites avec des vecteurs : ni angle, ni signe à choisir.
 
 Les exemples sont dans lentille.py et mirage.py, les vérifications dans
-rayons_preuves.py.
+rayons_preuves.py. Pour l'image d'une scène en trois dimensions, voir rayons3d.py.
 
 Références :
     G. H. Spencer, M. V. R. K. Murty, J. Opt. Soc. Am. 52, 672 (1962) : surfaces

@@ -66,8 +66,8 @@ Le second rapport valait 1 au départ. Les chocs seuls ont créé la distributio
 | 0,075 | 1,162 | 1,170 |
 | 0,136 | 1,318 | 1,344 |
 
-Le gaz peu dense est parfait. Quand il se resserre, la pression dépasse $`NkT/S`$
-: chaque disque dispose de moins de place.
+Le gaz peu dense est parfait. Quand il se resserre, la pression dépasse
+$`NkT/S`$ : chaque disque dispose de moins de place.
 
 ## Les preuves
 

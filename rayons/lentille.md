@@ -28,8 +28,8 @@ lentille mince. Si $`\cos^2 i_2`$ est négatif, la réflexion est totale.
 
 ## Le code
 
-Une lentille est une liste de surfaces, dans l'ordre où la lumière les rencontre
-:
+Une lentille est une liste de surfaces, dans l'ordre où la lumière les
+rencontre :
 
 ```python
 "face bombée vers la source": [
@@ -75,7 +75,7 @@ Obtenues par `rayons_preuves.py`.
 - Une seule couleur : l'indice dépend de la longueur d'onde, d'où une aberration
   chromatique que l'on peut ajouter.
 - Le calcul se fait dans un plan qui contient l'axe. Un rayon quelconque demande
-  la 3D, avec les mêmes formules.
+  la 3D, avec les mêmes formules : c'est ce que fait `rayons3d.py`.
 - La diffraction est ignorée. Un foyer parfaitement ponctuel n'existe pas.
 
 ## À adapter

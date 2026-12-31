@@ -7,8 +7,8 @@ compare à une solution exacte. Le script est `paratonnerre.py`.
 
 Sous un nuage d'orage, le champ au sol est à peu près uniforme, de l'ordre de
 $`E_0`$ = 10 kV/m. Une bosse conductrice de hauteur $`h`$ = 10 m le déforme. On la
-prend en forme de demi-ellipse, vue en coupe et très longue, de demi-largeur $`b`$
-: une colline si $`b`$ est grand, une lame si $`b`$ est petit.
+prend en forme de demi-ellipse, vue en coupe et très longue, de demi-largeur
+$`b`$ : une colline si $`b`$ est grand, une lame si $`b`$ est petit.
 
 Le potentiel obéit à l'équation de Laplace, avec $`V = 0`$ sur le sol et la bosse.
 

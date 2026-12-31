@@ -90,8 +90,8 @@ efficacité 4.03, limite de Carnot 5.26
 ## Accélérer une boucle avec numba
 
 Certaines boucles ne s'écrivent pas avec des tableaux, parce que chaque pas
-dépend du précédent. `numba` [2] compile alors la fonction. On ajoute une ligne
-:
+dépend du précédent. `numba` [2] compile alors la fonction. On ajoute une
+ligne :
 
 ```py
 import numpy as np

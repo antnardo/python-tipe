@@ -150,8 +150,8 @@ print(f"écart à la composante à 50 Hz : {ecart:.2f} V, pour un bruit de 0.30 
 ![Signal brut, signal filtré et composante attendue](figures/signal_filtre.png "Les bords sont les moins fiables : on les écarte")
 
 Le passage dans les deux sens demande tout le signal : ce n'est pas un filtre en
-temps réel. Pour cela, le filtre du premier ordre s'écrit en une ligne par point
-: `s += dt / tau * (e - s)`.
+temps réel. Pour cela, le filtre du premier ordre s'écrit en une ligne par
+point : `s += dt / tau * (e - s)`.
 
 ## Dérivée
 

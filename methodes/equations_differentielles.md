@@ -246,8 +246,8 @@ plt.show()
 ## Vérifications du pendule
 
 **Une solution connue.** Sans frottement et aux petits angles, on retrouve
-$`\theta_0 \cos\omega_0 t`$. À $`\theta_0`$ = 0,01 rad, l'écart doit être très petit
-:
+$`\theta_0 \cos\omega_0 t`$. À $`\theta_0`$ = 0,01 rad, l'écart doit être très
+petit :
 
 ```python
 sol = solve_ivp(pendule, [0, duree], [0.01, 0], args=(0, w0), **options)

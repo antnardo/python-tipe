@@ -42,8 +42,8 @@ omega = pulsation(k)
 onde = np.fft.ifft(spectre * np.exp(-1j * omega * t))
 ```
 
-On ne fournit que la relation de dispersion, `pulsation(k)`. L'onde est complexe
-: sa partie réelle est la hauteur de l'eau, son module l'enveloppe.
+On ne fournit que la relation de dispersion, `pulsation(k)`. L'onde est
+complexe : sa partie réelle est la hauteur de l'eau, son module l'enveloppe.
 
 ## Le résultat
 
