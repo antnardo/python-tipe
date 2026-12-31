@@ -1,7 +1,8 @@
 # Vitesse limite et choix d'un modèle
 
 On ajuste deux lois de frottement à une même chute, et les résidus disent
-laquelle rejeter. Le script est `vitesse_limite.py`.
+laquelle rejeter. Le script est `vitesse_limite.py`. On refait ensuite le travail sur
+de vraies mesures, avec `bille.py`.
 
 ## Le problème
 
@@ -57,6 +58,36 @@ $`\chi^2_r`$ est à huit écarts-types de 1. Ce modèle est rejeté.
 
 Son incertitude sur $`V`$ est pourtant petite. **Une petite incertitude ne prouve
 pas que le modèle est bon.**
+
+## De vraies mesures
+
+Le fichier `bille.csv` contient 25 positions d'une bille en chute, mesurée en TP. Ni
+la bille, ni le fluide, ni l'incertitude n'ont été notés, et les unités, mètre et
+seconde, sont supposées. Il faut donc deux hypothèses :
+
+- l'accélération au départ, $`a`$, est **ajustée** : dans un fluide, la poussée
+  d'Archimède la rend inférieure à $`g`$ ;
+- l'incertitude, 0,5 mm, est **supposée** : les hauteurs sont notées au millimètre.
+
+![Chute de la bille, deux modèles et leurs résidus](figures/bille.png "Les deux courbes se confondent ; les résidus en v² ondulent davantage")
+
+| Modèle | $`V`$ | $`a`$ | Écart-type des résidus | $`\chi^2_r`$ |
+| --- | --- | --- | --- | --- |
+| en $`v^2`$ | 0,660 m/s | 4,6 m/s² | 0,67 mm | 1,8 |
+| en $`v`$ | 0,663 m/s | 7,3 m/s² | 0,43 mm | 0,7 |
+
+Les valeurs de $`\chi^2_r`$ dépendent de l'incertitude supposée : elles ne permettent
+pas de rejeter un modèle. Leur rapport, 2,4, n'en dépend pas, et il est en faveur du
+frottement en $`v`$. Les résidus aussi : en $`v^2`$, ils ne changent de signe que 3 fois.
+
+**Ces mesures préfèrent donc le frottement en $`v`$, sans le prouver.** Ses résidus ne
+sont pas tout à fait répartis au hasard : les derniers montent régulièrement. Et si
+l'on impose $`a`$ = 9,81 m/s², aucune des deux lois ne convient : les résidus passent
+à 1,5 mm en $`v`$ et à 3,1 mm en $`v^2`$.
+
+Les deux lois donnent des accélérations très différentes, 4,6 et 7,3 m/s². Avec les
+masses volumiques de la bille et du fluide, on calculerait $`a`$, et l'on pourrait
+trancher. **Il faut noter tout le montage**, pas seulement les mesures.
 
 ## Les preuves
 

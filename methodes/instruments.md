@@ -7,75 +7,102 @@ thermique.
 
 Les mesures d'un filtre sont les amplitudes d'entrée et de sortie et le
 déphasage, à chaque fréquence. On **ajuste** un modèle sur le gain et la phase
-ensemble, puis on compare la fréquence de coupure trouvée à celle qu'annoncent les
-composants.
+ensemble, puis on compare les paramètres trouvés à ceux qu'annoncent les composants.
+Ici, un circuit RLC en passe-bande ; on suppose la sortie prise aux bornes de R.
 
 ```python
 import matplotlib.pyplot as plt
 import numpy as np
 from scipy.optimize import curve_fit
 
-# Mesures (inventées) d'un filtre RC passe-bas, R = 10 kΩ et C = 15 nF
-f = np.array([20, 50, 100, 200, 500, 1e3, 2e3, 5e3, 1e4, 2e4])  # Hz
-entree = 2.0  # V
-sortie = [2.019, 1.838, 1.946, 1.880, 1.714, 1.356, 0.823, 0.373, 0.187, 0.102]  # V
-phase = np.array([-1, -4, -6, -13, -29, -46, -63, -79, -82, -88])  # degrés
-gain = np.array(sortie) / entree
-u_gain, u_phase = 0.03 * gain, 2.0  # incertitudes-types
+# Mesures faites en TP sur un circuit RLC ; annoncés : 100 Ω, 0,1 H et 100 nF
+# fmt: off
+f = np.array([  # Hz
+    15.61, 38.81, 80.63, 121.6, 156, 256.1, 419.7, 693.4, 1058, 1231, 1438,
+    1511, 1568, 1627, 1729, 1893, 2312, 3117, 4707, 7295, 11220, 15000, 18400,
+    33590, 69660
+])
+gain = np.array([  # sortie / entrée
+    0.00102, 0.00252, 0.00524, 0.00792, 0.0101, 0.017, 0.0291, 0.0553, 0.122,
+    0.197, 0.427, 0.538, 0.555, 0.497, 0.365, 0.239, 0.126, 0.0699, 0.0397,
+    0.0238, 0.015, 0.0107, 0.0088, 0.00445, 0.00141
+])
+phase = np.array([  # degrés
+    87.1, 88.2, 88.8, 88.7, 88.9, 88.1, 87.0, 84.6, 78.0, 70.4, 41.3, 16.6,
+    -6.7, -27.3, -49.6, -65.1, -77.3, -83.1, -86.1, -87.7, -88.5, -88.9, -87.2,
+    -89.2, -85.7
+])
+# fmt: on
+bons = f < 50e3  # à 70 kHz, la sortie est plus petite que le pas de numérisation
+u_gain, u_phase = 0.02 * gain[bons], 2.0  # incertitudes-types, estimées
 
 
-def transfert(f, h0, fc):
-    """Fonction de transfert complexe d'un passe-bas d'ordre 1."""
-    return h0 / (1 + 1j * f / fc)
+def transfert(f, h0, f0, q):
+    """Fonction de transfert complexe d'un passe-bande d'ordre 2."""
+    return h0 / (1 + 1j * q * (f / f0 - f0 / f))
 
 
-def gain_et_phase(f, h0, fc):
+def gain_et_phase(f, h0, f0, q):
     """Les deux grandeurs mesurées, bout à bout, en unités de leur incertitude."""
-    h = transfert(f, h0, fc)
+    h = transfert(f, h0, f0, q)
     return np.concatenate([abs(h) / u_gain, np.degrees(np.angle(h)) / u_phase])
 
 
-mesures = np.concatenate([gain / u_gain, phase / u_phase])
-(h0, fc), covariance = curve_fit(
-    gain_et_phase, f, mesures, p0=[1, 1000], sigma=np.ones(20), absolute_sigma=True
+mesures = np.concatenate([gain[bons] / u_gain, phase[bons] / u_phase])
+# Départ : gain maximal, sa fréquence, f0 / largeur de la résonance
+parametres, covariance = curve_fit(
+    gain_et_phase,
+    f[bons],
+    mesures,
+    p0=[0.5, 1500, 5],
+    sigma=np.ones(len(mesures)),
+    absolute_sigma=True,
 )
-u_h0, u_fc = np.sqrt(np.diag(covariance))
-chi2 = np.sum((mesures - gain_et_phase(f, h0, fc)) ** 2) / (len(mesures) - 2)
+h0, f0, q = parametres
+u_h0, u_f0, u_q = np.sqrt(np.diag(covariance))
 print(f"H0 = {h0:.3f}, incertitude-type {u_h0:.3f}")
-print(f"fc = {fc:.0f} Hz, incertitude-type {u_fc:.0f} Hz")
-print(f"khi-deux réduit : {chi2:.1f}")
-print(f"1 / (2 pi R C) = {1 / (2 * np.pi * 1e4 * 15e-9):.0f} Hz")
+print(f"f0 = {f0:.0f} Hz, incertitude-type {u_f0:.0f} Hz")
+print(f"Q  = {q:.2f}, incertitude-type {u_q:.2f}")
+r, ell, c = 100, 0.1, 100e-9
+print(f"f0 d'après L et C : {1 / (2 * np.pi * np.sqrt(ell * c)):.0f} Hz")
+print(f"Q / H0 = {q / h0:.1f}, contre {np.sqrt(ell / c) / r:.1f} d'après R, L et C")
 
 # Tracé
-fin = np.logspace(1, 4.7, 300)
-ajuste = transfert(fin, h0, fc)
+fin = np.logspace(1, 5, 500)
+ajuste = transfert(fin, *parametres)
 fig, (haut, bas) = plt.subplots(2, 1, sharex=True, layout="constrained")
 haut.semilogx(f, 20 * np.log10(gain), "k+", label="mesures")
-haut.semilogx(fin, 20 * np.log10(abs(ajuste)), label=f"ajustement, fc = {fc:.0f} Hz")
+haut.semilogx(fin, 20 * np.log10(abs(ajuste)), label="ajustement")
 haut.set(ylabel="gain (dB)")
 haut.legend()
 bas.semilogx(f, phase, "k+")
 bas.semilogx(fin, np.degrees(np.angle(ajuste)))
-bas.set(xlabel="f (Hz)", ylabel="phase (°)", yticks=[-90, -45, 0])
+bas.set(xlabel="f (Hz)", ylabel="phase (°)", yticks=[-90, -45, 0, 45, 90])
 for axe in (haut, bas):
     axe.grid(alpha=0.3, which="both")
 plt.show()
 ```
 
 ```text
-H0 = 0.965, incertitude-type 0.013
-fc = 987 Hz, incertitude-type 20 Hz
-khi-deux réduit : 0.9
-1 / (2 pi R C) = 1061 Hz
+H0 = 0.561, incertitude-type 0.006
+f0 = 1557 Hz, incertitude-type 2 Hz
+Q  = 5.51, incertitude-type 0.07
+f0 d'après L et C : 1592 Hz
+Q / H0 = 9.8, contre 10.0 d'après R, L et C
 ```
 
-![Diagramme de Bode d'un filtre RC, mesures et ajustement](figures/bode.png "Mesures en croix, modèle ajusté en trait plein")
+![Diagramme de Bode d'un circuit RLC, mesures et ajustement](figures/bode.png "Mesures en croix, modèle ajusté en trait plein ; le dernier point est écarté")
 
-- La courbe ne prouve rien si l'on y met d'avance le `fc` attendu. Ici `fc` vient
-  des **mesures**, et le khi-deux réduit, voisin de 1, dit que l'ordre 1 convient.
-- L'écart avec 1061 Hz, 74 Hz, dépasse trois fois l'incertitude de l'ajustement. Mais
-  des composants à 5 % (R) et 10 % (C) ne donnent `fc` qu'à 70 Hz près environ : les
-  deux valeurs sont compatibles.
+- Ces mesures sont **réelles** : à chaque fréquence, on a enregistré l'entrée et la
+  sortie, puis calculé le gain et la phase.
+- Les incertitudes, 2 % et 2°, sont **estimées** d'après la dispersion des résidus.
+  Un khi-deux réduit voisin de 1 ne prouverait donc rien.
+- Le dernier point est écarté de l'ajustement, et cela se dit. La sortie y vaut
+  2,4 mV, pour un pas de numérisation de 5 mV.
+- `f0` est 2 % sous la valeur attendue : une tolérance de quelques pour cent sur L et
+  C suffit. Mais l'on attendait `Q` = 10 et `H0` = 1. Une résistance $`r`$ en série avec
+  R divise les deux par le même facteur, et `Q / H0` ne change pas : c'est ce que
+  l'on observe, avec $`r`$ = 78 Ω. C'est sans doute la bobine, à vérifier à l'ohmmètre.
 - [tpllg](https://github.com/antnardo/tpllg/blob/master/doc/bode.md) fait cet
   ajustement et ce tracé en deux appels.
 - Les fréquences se choisissent en **progression géométrique** : 10, 20, 50,
@@ -164,6 +191,10 @@ np.savetxt(
 Une caméra thermique exporte en général un tableau de températures en CSV, en
 plus de l'image colorée. C'est ce tableau qu'il faut : les couleurs d'une photo
 dépendent des réglages de l'affichage.
+
+Pour une photo de caméra FLIR, le paquet [flyr](https://pypi.org/project/flyr/)
+annonce extraire les températures du fichier image, en kelvins ou en degrés Celsius.
+Il n'a pas été essayé ici.
 
 ```python
 # Tableau simulé : une barre chauffée à gauche, 60 lignes et 80 colonnes

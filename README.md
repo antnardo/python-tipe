@@ -10,7 +10,7 @@ sur les outils. Chaque dossier se télécharge d'un bloc.
 | Besoin | Dossier | Exemples | Documentation |
 | --- | --- | --- | --- |
 | Mouvement d'un objet, oscillateur, toute équation différentielle | [trajectoire](trajectoire) | [ballon avec effet Magnus](trajectoire/ballon.md), [pendule](trajectoire/pendule.md), [référentiel tournant](trajectoire/manege.md) | [`trajectoire.py`](trajectoire/trajectoire.md) |
-| Ajustement d'un modèle à des mesures, incertitudes | [mesures](mesures) | [décharge d'un condensateur](mesures/decharge.md), [vitesse limite](mesures/vitesse_limite.md) | [`mesures.py`](mesures/mesures.md) |
+| Ajustement d'un modèle à des mesures, incertitudes | [mesures](mesures) | [décharge d'un condensateur](mesures/decharge.md), [vitesse limite simulée puis mesurée](mesures/vitesse_limite.md) | [`mesures.py`](mesures/mesures.md) |
 | Chaleur ou matière qui diffuse, à une ou deux dimensions | [diffusion](diffusion) | [barre chauffée](diffusion/barre.md), [température du sol](diffusion/onde_thermique.md) | [`diffusion.py`](diffusion/diffusion.md), [`diffusion2d.py`](diffusion/diffusion2d.md) |
 | Potentiel et champ entre des conducteurs, température permanente | [laplace](laplace) | [condensateur plan](laplace/condensateur.md), [effet de pointe](laplace/paratonnerre.md) | [`laplace.py`](laplace/laplace.md) |
 | Planètes, satellites, sondes | [systeme_solaire](systeme_solaire) | [les huit planètes](systeme_solaire/planetes.md), [une sonde vers Mars](systeme_solaire/sonde_mars.md) | [`systeme_solaire.py`](systeme_solaire/systeme_solaire.md) |
@@ -60,8 +60,9 @@ exemple :
 - `figures/` : les figures que tracent les exemples.
 
 Deux dossiers ont un second fichier de fonctions, avec sa documentation : `diffusion2d.py` dans
-`diffusion`, `rayons3d.py` dans `rayons`. Le dossier `mesures` contient aussi deux
-fichiers de données, simulées par `fabriquer_donnees.py`.
+`diffusion`, `rayons3d.py` dans `rayons`. Le dossier `mesures` contient aussi trois
+fichiers de données : deux simulées par `fabriquer_donnees.py`, et de vraies mesures,
+`bille.csv`.
 
 ## Installation
 
