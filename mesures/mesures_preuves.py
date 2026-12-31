@@ -97,12 +97,12 @@ def produit():
 if __name__ == "__main__":
     print("Référence du NIST, puis ajuster : b1, u(b1), b2, u(b2)")
     for attendu, obtenu in zip(*reference_nist(), strict=True):
-        print(f"  {attendu:.6e}  {obtenu:.6e}")
+        print(f"  {attendu:.4e}  {obtenu:.4e}")
         assert abs(obtenu / attendu - 1) < 1e-6
 
     print("Droite, formules puis ajuster : pente, u(pente)")
     for attendu, obtenu in zip(*droite(), strict=True):
-        print(f"  {attendu:.6f}  {obtenu:.6f}")
+        print(f"  {attendu:.5f}  {obtenu:.5f}")
         assert abs(obtenu / attendu - 1) < 1e-6
 
     dispersion, annoncee, dedans, chi2 = tirages()

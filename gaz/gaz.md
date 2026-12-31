@@ -97,13 +97,13 @@ de chocs.
 ```python
 petits = simuler(r, v, 0.001, np.ones(nombre), cote, chocs=20000, tous_les=1000)
 energie = np.sum(v**2) / 2  # masses de 1 kg
-print(f"pression x surface : {petits.force * cote:.1f} J")
-print(f"énergie cinétique  : {energie:.1f} J")
+print(f"pression x surface : {petits.force * cote:.0f} J")
+print(f"énergie cinétique  : {energie:.0f} J")
 ```
 
 ```text
-pression x surface : 50.1 J
-énergie cinétique  : 50.0 J
+pression x surface : 50 J
+énergie cinétique  : 50 J
 ```
 
 À deux dimensions, $`P S = N k T`$ est égal à l'énergie cinétique. L'accord est

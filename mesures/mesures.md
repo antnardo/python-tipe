@@ -197,13 +197,13 @@ runpy.run_module("mesures_preuves", run_name="__main__")
 
 ```text
 Référence du NIST, puis ajuster : b1, u(b1), b2, u(b2)
-  2.389421e+02  2.389421e+02
-  2.707008e+00  2.707008e+00
-  5.501564e-04  5.501564e-04
-  7.266869e-06  7.266869e-06
+  2.3894e+02  2.3894e+02
+  2.7070e+00  2.7070e+00
+  5.5016e-04  5.5016e-04
+  7.2669e-06  7.2669e-06
 Droite, formules puis ajuster : pente, u(pente)
-  3.003159  3.003159
-  0.017089  0.017089
+  3.00316  3.00316
+  0.01709  0.01709
 2000 séries de mesures simulées, paramètre tau = 1,5 s
   dispersion des résultats   0.0421 s
   incertitude annoncée       0.0420 s
