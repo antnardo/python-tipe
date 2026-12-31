@@ -6,6 +6,9 @@ $`(y - f(x)) / u(y)`$, puis on juge le modèle par ces résidus.
 
 Exemples complets : [`decharge.md`](decharge.md), [`vitesse_limite.md`](vitesse_limite.md).
 
+Ce module tient en un fichier court, à lire et à modifier. Pour aller plus loin, voir
+tpllg, à la fin de cette page.
+
 ## Premier calcul
 
 ```python
@@ -193,14 +196,14 @@ runpy.run_module("mesures_preuves", run_name="__main__")
 ```
 
 ```text
-Référence du NIST : b1, u(b1), b2, u(b2)
-  2.389421e+02  2.389421e+02  écart 3e-09
-  2.707008e+00  2.707008e+00  écart 3e-08
-  5.501564e-04  5.501564e-04  écart 3e-09
-  7.266869e-06  7.266869e-06  écart 4e-10
-Droite : pente, u(pente)
-  3.003159  3.003159  écart 2e-12
-  0.017089  0.017089  écart 7e-08
+Référence du NIST, puis ajuster : b1, u(b1), b2, u(b2)
+  2.389421e+02  2.389421e+02
+  2.707008e+00  2.707008e+00
+  5.501564e-04  5.501564e-04
+  7.266869e-06  7.266869e-06
+Droite, formules puis ajuster : pente, u(pente)
+  3.003159  3.003159
+  0.017089  0.017089
 2000 séries de mesures simulées, paramètre tau = 1,5 s
   dispersion des résultats   0.0421 s
   incertitude annoncée       0.0420 s
@@ -211,6 +214,21 @@ Incertitudes sur x et y : 1000 droites simulées
   khi-deux réduit moyen 0.98, et 2.72 si l'on oublie u(x)
 Quotient : formule 2.973e-06, tirages 2.982e-06
 ```
+
+## Pour aller plus loin
+
+[tpllg](https://github.com/antnardo/tpllg), le module de mes TP, est beaucoup plus
+complet. Il s'installe avec pip, ou se copie à côté du programme.
+
+| Besoin | Documentation de tpllg |
+| --- | --- |
+| droite avec des incertitudes sur $`x`$ et $`y`$ (régression de York), gain et phase ajustés ensemble, choix des valeurs de départ, écriture d'un résultat | [ajustement](https://github.com/antnardo/tpllg/blob/master/doc/ajustement.md) |
+| série de mesures répétées, coefficient de Student, tolérance d'un appareil, part de chaque grandeur dans l'incertitude | [incertitudes](https://github.com/antnardo/tpllg/blob/master/doc/incertitudes.md) |
+| fichiers de Latis Pro, de Regressi ou d'un tableur | [fichiers](https://github.com/antnardo/tpllg/blob/master/doc/fichiers.md) |
+| fronts, pics, fréquence et amortissement d'un signal | [signaux](https://github.com/antnardo/tpllg/blob/master/doc/signaux.md) |
+| spectre, harmoniques | [spectres](https://github.com/antnardo/tpllg/blob/master/doc/spectres.md) |
+| diagramme de Bode | [bode](https://github.com/antnardo/tpllg/blob/master/doc/bode.md) |
+| acquisition avec la centrale Sysam SP5 | [centrale](https://github.com/antnardo/tpllg/blob/master/doc/centrale.md) |
 
 ## Bibliographie
 

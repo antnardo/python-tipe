@@ -20,9 +20,9 @@ nombre, rayon, cote = 100, 0.01, 1.0
 r = placer(nombre, cote)
 v = vitesses_egales(nombre, 1.0, hasard)
 histoire = simuler(r, v, rayon, np.ones(nombre), cote, chocs=3000)
-print(f"{len(histoire.t)} états gardés, en {histoire.t[-1]:.1f} s")
+print(f"{len(histoire.t)} états gardés")
 normes = np.linalg.norm(histoire.v[-1], axis=1)
-print(f"vitesses, de 1 m/s au départ : {normes.min():.2f} à {normes.max():.2f} m/s")
+print(f"vitesse quadratique moyenne : {np.sqrt(np.mean(normes**2)):.3f} m/s")
 
 fig, axe = plt.subplots(figsize=(5, 5), layout="constrained")
 for centre in histoire.r[-1]:
@@ -34,11 +34,16 @@ plt.show()
 ```
 
 ```text
-31 états gardés, en 7.8 s
-vitesses, de 1 m/s au départ : 0.11 à 2.69 m/s
+31 états gardés
+vitesse quadratique moyenne : 1.000 m/s
 ```
 
 ![Cent disques et leurs vitesses après 3000 chocs](figures/gaz_module.png "Les vitesses, égales au départ, sont devenues très différentes")
+
+L'énergie se conserve, donc la vitesse quadratique moyenne aussi. Le détail, lui,
+change d'un ordinateur à l'autre : chaque choc amplifie les erreurs d'arrondi, et
+deux calculs du même gaz finissent par n'avoir plus rien de commun. Seules les
+moyennes ont un sens.
 
 ## Résultat
 
@@ -173,8 +178,8 @@ Un choc, 1000 tirages : énergie 2e-15, quantité de mouvement 3e-15
 5000 chocs : énergie à 7e-16 près
   plus petite distance entre centres : 1.0000 diamètre
 Masses 5 et 1 : rapport des énergies cinétiques moyennes
-  au départ 5.00, à l'équilibre 1.01 (attendu : 1)
-Gaz presque parfait : P S / (N k T) = 1.001 (attendu : 1)
+  au départ 5.00, à l'équilibre 1 à 10 % près (attendu : 1)
+Gaz presque parfait : P S / (N k T) = 1.00 (attendu : 1)
 ```
 
 ## Bibliographie

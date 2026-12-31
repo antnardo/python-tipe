@@ -76,7 +76,7 @@ Obtenues par `mesures_preuves.py`.
 
 | Vérification | Attendu | Obtenu |
 | --- | --- | --- |
-| données de référence du NIST [4], paramètres et incertitudes | valeurs certifiées | écart relatif sous 10⁻⁷ |
+| données de référence du NIST [4], paramètres et incertitudes | valeurs certifiées | écart relatif sous 10⁻⁶ |
 | droite pondérée, face aux formules de la régression | pente 3,003159 | 3,003159 |
 | 2000 séries simulées : dispersion des résultats | 0,0420 s, l'incertitude annoncée | 0,0421 s |
 | vraie valeur à moins d'une incertitude-type | 68 % des séries | 68 % |

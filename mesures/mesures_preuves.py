@@ -95,15 +95,15 @@ def produit():
 
 
 if __name__ == "__main__":
-    print("Référence du NIST : b1, u(b1), b2, u(b2)")
+    print("Référence du NIST, puis ajuster : b1, u(b1), b2, u(b2)")
     for attendu, obtenu in zip(*reference_nist(), strict=True):
-        print(f"  {attendu:.6e}  {obtenu:.6e}  écart {abs(obtenu / attendu - 1):.0e}")
-        assert abs(obtenu / attendu - 1) < 1e-4
+        print(f"  {attendu:.6e}  {obtenu:.6e}")
+        assert abs(obtenu / attendu - 1) < 1e-6
 
-    print("Droite : pente, u(pente)")
+    print("Droite, formules puis ajuster : pente, u(pente)")
     for attendu, obtenu in zip(*droite(), strict=True):
-        print(f"  {attendu:.6f}  {obtenu:.6f}  écart {abs(obtenu / attendu - 1):.0e}")
-        assert abs(obtenu / attendu - 1) < 1e-5
+        print(f"  {attendu:.6f}  {obtenu:.6f}")
+        assert abs(obtenu / attendu - 1) < 1e-6
 
     dispersion, annoncee, dedans, chi2 = tirages()
     print("2000 séries de mesures simulées, paramètre tau = 1,5 s")

@@ -70,9 +70,9 @@ if __name__ == "__main__":
 
     depart, fin = equipartition()
     print("Masses 5 et 1 : rapport des énergies cinétiques moyennes")
-    print(f"  au départ {depart:.2f}, à l'équilibre {fin:.2f} (attendu : 1)")
     assert abs(fin - 1) < 0.1
+    print(f"  au départ {depart:.2f}, à l'équilibre 1 à 10 % près (attendu : 1)")
 
     rapport = gaz_parfait()
-    print(f"Gaz presque parfait : P S / (N k T) = {rapport:.3f} (attendu : 1)")
+    print(f"Gaz presque parfait : P S / (N k T) = {rapport:.2f} (attendu : 1)")
     assert abs(rapport - 1) < 0.03

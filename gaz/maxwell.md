@@ -78,8 +78,8 @@ Obtenues par `gaz_preuves.py`.
 | énergie et quantité de mouvement, 1000 chocs au hasard | conservées | à 3·10⁻¹⁵ près |
 | énergie du gaz après 5000 chocs | conservée | à 7·10⁻¹⁶ près |
 | plus petite distance entre deux centres | un diamètre au moins | un diamètre |
-| énergies moyennes de disques de masses 5 et 1 | égales | rapport 1,01, contre 5 au départ |
-| $`PS/NkT`$, disques très petits | 1 | 1,001 |
+| énergies moyennes de disques de masses 5 et 1 | égales | rapport 1 à 10 % près, contre 5 au départ |
+| $`PS/NkT`$, disques très petits | 1 | 1,00 |
 
 La quatrième ligne est l'équipartition de l'énergie.
 
