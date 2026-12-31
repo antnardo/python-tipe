@@ -92,3 +92,5 @@ Obtenues par `rayons_preuves.py`.
    of the Optical Society of America* 52, 672 (1962),
    [10.1364/JOSA.52.000672](https://doi.org/10.1364/JOSA.52.000672).
    L'algorithme.
+3. E. Hecht, *Optique*, 4ᵉ éd., Pearson Education, 2005, ISBN 2-7440-7063-7.
+   Un manuel, pour revoir l'optique géométrique.

@@ -113,3 +113,5 @@ une sinusoïde. L'écart est de 10⁻⁷ avec `rtol = 1e-9`, et de 10 % avec
 4. M. J. Ruiz, « Road mirage angle », *Physics Education* 54, 065009 (2019),
    [10.1088/1361-6552/ab3c28](https://doi.org/10.1088/1361-6552/ab3c28). L'angle
    du mirage sur une route.
+5. E. Hecht, *Optique*, 4ᵉ éd., Pearson Education, 2005, ISBN 2-7440-7063-7.
+   Un manuel, pour revoir l'optique géométrique.
